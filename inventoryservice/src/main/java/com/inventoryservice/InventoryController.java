@@ -6,6 +6,8 @@ import com.inventoryservice.Response.EventInventoryResponse;
 import com.inventoryservice.Response.VenueInventoryResponse;
 import com.inventoryservice.service.inventoryService;
 
+import io.swagger.v3.oas.annotations.Operation;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -26,20 +28,22 @@ public class InventoryController {
 
     @Autowired
     public inventoryService inventoryService;
-
+@Operation(summary = "Get all events in the inventory", description = "Returns a list of all events with their inventory details")
 @GetMapping("/events")
 public ResponseEntity<List<EventInventoryResponse>> inventoryGetAllEvents(){
 return  new ResponseEntity(inventoryService.getAllEvents(), HttpStatus.OK);
-}   
+}
+@Operation(summary = "Get events by venue ID", description = "Returns a enue response id ")   
 @GetMapping("/events/venue/{venueid}")
 public ResponseEntity<VenueInventoryResponse> geteventbyvenue(@PathVariable("venueid") long venueid) {
     return new ResponseEntity<VenueInventoryResponse>(inventoryService.getvenueInformation(venueid), HttpStatus.OK);
 }
-
+@Operation(summary = "Get event by event ID", description = "Return a  event response by event id")
 @GetMapping("/events/event/{eventid}") 
 public ResponseEntity<EventInventoryResponse> geteventbyid(@PathVariable("eventid") long eventid) {
     return new ResponseEntity<EventInventoryResponse>(inventoryService.getEventById(eventid), HttpStatus.OK);
     } 
+    
 @PutMapping("/events/event/{eventid}/capacity/{ticketbooked}")
 public ResponseEntity<EventInventoryResponse> putMethodName(@PathVariable("eventid") long id, @PathVariable("ticketbooked") int ticketbooked) {
     inventoryService.updateEventCapacity(id, ticketbooked);
