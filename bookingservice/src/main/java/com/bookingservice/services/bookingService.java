@@ -3,6 +3,7 @@ package com.bookingservice.services;
 import java.math.BigDecimal;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
@@ -27,12 +28,13 @@ public class bookingService {
     @Autowired
     private KafkaTemplate<String,BookingEvents> kafkaTemplate;
 
-
+    @Cacheable(value = "bookingEvents", key = "#bookingRequest.userid")
     private BookingEvents createBookingEvents(BookingRequest request,Customer customer , InventoryResponse invresponse){
         return  BookingEvents.builder().eventID(request.getEventid()).ticketcount(request.getTicketcount())
         .totalprice( BigDecimal.valueOf(invresponse.getPrice_ticket()*request.getTicketcount())).userId(request.getUserid()).build();
 
     }
+    @Cacheable(value = "booking", key = "#bookingRequest.userid")
     public BookingResponse createBooking(final BookingRequest bookingRequest){
         Customer customer = repository.findbyId(bookingRequest.getUserid());
         if(customer==null){

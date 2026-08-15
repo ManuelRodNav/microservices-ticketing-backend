@@ -8,12 +8,13 @@ import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import java.io.Serializable;
 @Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "`order`")
-public class Order {
+public class Order implements Serializable {
     /*CREATE TABLE `order` (
 	id BIGINT AUTO_INCREMENT PRIMARY KEY,
 	total DECIMAL(10,2) NOT NULL,
@@ -32,7 +33,6 @@ public class Order {
     @Column(nullable = false , name = "quantity")
     private Long quantity;
     @Column(name = "customer_id")
-    
     private Long customerId;
     @Column(name = "event_id")
     private Long eventId;

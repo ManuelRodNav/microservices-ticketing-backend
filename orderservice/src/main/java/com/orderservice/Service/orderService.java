@@ -5,6 +5,7 @@ import com.orderservice.Entity.Order;
 import com.orderservice.Repository.orderRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CachePut;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
 import com.bookingservice.Events.BookingEvents;
@@ -31,6 +32,7 @@ public void orderevent(BookingEvents bookingEvent){
 
 
 }
+@CachePut(value = "orders", key = "#bookingEvent.eventID")
 public Order createOrder(BookingEvents bookingEvent){
     Order order = new Order();
     order.setCustomerId(bookingEvent.getUserId());

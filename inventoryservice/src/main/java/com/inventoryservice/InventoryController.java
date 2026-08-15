@@ -35,7 +35,7 @@ return  new ResponseEntity(inventoryService.getAllEvents(), HttpStatus.OK);
 }
 @Operation(summary = "Get events by venue ID", description = "Returns a enue response id ")   
 @GetMapping("/events/venue/{venueid}")
-public ResponseEntity<VenueInventoryResponse> geteventbyvenue(@PathVariable("venueid") long venueid) {
+public ResponseEntity<VenueInventoryResponse> geteventbyId(@PathVariable("venueid") long venueid) {
     return new ResponseEntity<VenueInventoryResponse>(inventoryService.getvenueInformation(venueid), HttpStatus.OK);
 }
 @Operation(summary = "Get event by event ID", description = "Return a  event response by event id")
@@ -46,8 +46,11 @@ public ResponseEntity<EventInventoryResponse> geteventbyid(@PathVariable("eventi
     
 @PutMapping("/events/event/{eventid}/capacity/{ticketbooked}")
 public ResponseEntity<EventInventoryResponse> putMethodName(@PathVariable("eventid") long id, @PathVariable("ticketbooked") int ticketbooked) {
-    inventoryService.updateEventCapacity(id, ticketbooked);
-    
-    return ResponseEntity.ok().body(inventoryService.getEventById(id));
+    try {
+        inventoryService.updateEventCapacity(id, ticketbooked);
+        return ResponseEntity.ok().body(inventoryService.getEventById(id));
+    } catch (Exception e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+    }
 }
 }

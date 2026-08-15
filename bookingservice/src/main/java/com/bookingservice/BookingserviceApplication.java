@@ -20,6 +20,7 @@
 		bearerFormat = "JWT",
 		scheme = "bearer"
 	)
+
 	@SpringBootApplication
 	public class BookingserviceApplication {
 	
